@@ -2,11 +2,13 @@
 
 Fly through your listening history in 3D. Watch artists appear as planets, follow the connections between them, and replay the moment a new favorite took the lead.
 
+**[Try the live demo at taste.rybushk.in](https://taste.rybushk.in/)** — no installation or sign-in required. Select **Play** to explore Andrey’s listening history month by month.
+
 [![TASTE Universe. Watch the 48-second film, a blue planet with rings beside the words “Your music in 3D”.](docs/film.jpg)](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4)
 
 [Full film · 1080p 60 fps](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe.mp4) · [Small download · 720p](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4) · [Release notes](https://github.com/rybushkin/taste-universe/releases/tag/v0.1.0)
 
-The first launch opens a fictional library with 12,480 plays from 2018 through 2025. Try it without a Spotify account. To see your own music, choose a Spotify Extended streaming history export in the browser. Your history stays on your device.
+The local version starts with a fictional library of 12,480 plays from 2018 through 2025. Try it without a Spotify account. To see your own music, choose a Spotify Extended streaming history export in the browser. Your history stays on your device.
 
 ## Run with a coding agent
 
