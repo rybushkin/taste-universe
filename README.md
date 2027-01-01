@@ -1,16 +1,22 @@
 # TASTE Universe
 
-Музыкальная история в 3D. Перелетайте между артистами, запустите **Play** у шкалы лет или откройте **Analytics** с рейтингами и 20 графиками. На паузе выберите планету, чтобы увидеть треки того периода. Логотип TASTE возвращает на главную, Backspace — к предыдущему экрану.
+Fly through your Spotify listening history in 3D. Watch artists appear as planets, follow the connections between them, and replay the moment a new favorite took the lead.
 
-Это закрытая тестовая версия. Для клонирования нужен доступ к репозиторию на GitHub. Первый запуск работает без аккаунта Spotify, на вымышленных данных за 2018–2025 годы.
+[![TASTE Universe. Watch the 48-second film, a blue planet with rings beside the words “Your Spotify history in 3D”.](docs/film.jpg)](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4)
 
-## Задание для локального агента
+[Full film · 1080p 60 fps](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe.mp4) · [Small download · 720p](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4) · [Release notes](https://github.com/rybushkin/taste-universe/releases/tag/v0.1.0)
 
-> Склонируй https://github.com/rybushkin/taste-universe в отдельную папку. Прочитай AGENTS.md, проверь Node.js 22+, выполни npm ci, npm test и npm start. Дождись ответа сервера и открой демо в браузере. Покажи, где выбрать архив Spotify. Файлы я выберу сам. Не читай мою историю и не отправляй её или ключи в чат.
+The first launch opens a fictional library with 12,480 plays from 2018 through 2025. Try it without a Spotify account. To see your own music, choose a Spotify Extended streaming history export in the browser. Your history stays on your device.
 
-## Ручной запуск
+## Run with a coding agent
 
-Понадобятся Git с доступом к репозиторию, Node.js от 22 с npm и браузер с WebGL 2. Для установки зависимостей нужен интернет.
+Give a local agent this prompt.
+
+> Clone https://github.com/rybushkin/taste-universe into a new directory. Read AGENTS.md, check for Node.js 22 or newer, then run npm ci, npm test and npm start. Check that the local server responds and open the demo in my browser. Show me where to import my Spotify export. I will select the files myself. Keep my archive, listening history and credentials out of the chat and the repository.
+
+## Run it yourself
+
+You need Git, Node.js 22 or newer with npm, a browser with WebGL 2, and an internet connection to install dependencies.
 
 ```sh
 git clone https://github.com/rybushkin/taste-universe.git
@@ -20,27 +26,33 @@ npm test
 npm start
 ```
 
-Откройте [локальную вселенную](http://127.0.0.1:4228/). Остановить сервер можно сочетанием Ctrl+C. Для другого порта задайте переменную окружения PORT. В каждом браузере и на каждом порту хранится отдельный профиль.
+Open [127.0.0.1:4228](http://127.0.0.1:4228/). Stop the server with Ctrl+C. Set the `PORT` environment variable to change ports. Each browser profile and port has separate storage.
 
-## Как увидеть свою музыку
+## Take a first flight
 
-1. В [настройках Spotify](https://www.spotify.com/account/privacy/) запросите Extended streaming history. Для этого теста достаточно ZIP или извлечённых файлов Streaming_History_Audio*.json.
-2. Выберите **Enter universe → Demo · Import → Choose files**. Доступен и путь **Guide → Import history**. Выберите один архив или несколько аудиофайлов JSON сразу.
-3. Сверьте даты в UTC, число прослушиваний, дубликатов и исключённых записей. Пока вы не нажали **Build my universe**, текущая библиотека не меняется.
-4. После сборки запустите **Play** или выберите артиста в **Analytics**. Для обновления снова выберите все нужные файлы. Импорт заменяет профиль и сбрасывает маршрут и прогресс.
-5. **Manage history → Delete local history and return to demo → Confirm deletion** удаляет локальный профиль и возвращает демо. Закройте другие вкладки приложения, если они ещё показывают прежнюю карту.
+- **Play** beside the timeline replays your history. Watch the top five change by listening time. Pause and select a planet to see the tracks you played then. The app visualizes music without playing audio.
+- **My music** connects artists you played back to back with gaps of up to ten minutes. **Discovery** uses fictional collaboration credits in the demo.
+- **Analytics** includes 20 charts and rankings. Select an artist or genre to fly there. Select a track or album to open its tracks at the artist’s planet.
+- **Black hole** brings back random tracks. Press **B** to enter, hold **Shift** to accelerate, and pick a track to visit the artist.
+- Select the **TASTE** logo to return home. **Backspace** takes you to the previous view.
 
-Лимит на один импорт — до 100 файлов, 128 МиБ выбранных файлов и столько же распакованных аудио JSON, до 250 000 записей. Для большого ZIP можно выбрать только нужные аудио JSON. Разбор больших файлов может ненадолго занять вкладку.
+One second of listening takes you one light-second. Listening time determines planet size and your favorite artist. A play counts toward a planet once a track reaches 30 seconds. Total listening time includes shorter listens.
 
-## Как читать карту
+## Import your history
 
-- Звук не воспроизводится. **Play** показывает историю по времени. Для планеты и зачтённого прослушивания нужно минимум 30 секунд одного трека. Общее время включает и короткие фрагменты.
-- Размер планеты и любимый артист зависят от времени. Световая секунда равна секунде прослушивания. Связь в **My music** означает, что вы слушали артистов подряд с паузой до десяти минут.
-- В обычном экспорте без жанров все артисты попадут в одну галактику **Unknown**. Для размеченных файлов необязательное поле `genres` в записи трека принимает массив строк, например `["techno"]`. Демо показывает галактики разных стилей и **Discovery** с вымышленными совместными работами.
-- В этом выпуске нет прямого входа в стриминги, внешнего обогащения, обложек или нативных импортов других сервисов.
+1. Request **Extended streaming history** in [Spotify privacy settings](https://www.spotify.com/account/privacy/). Keep the export outside the project directory.
+2. Select **Enter universe → Demo · Import → Choose files** or **Guide → Import history**. Choose the ZIP or select the extracted `Streaming_History_Audio*.json` files together.
+3. Review UTC dates, plays, duplicates and excluded records. **Build my universe** replaces the current library and resets the trail and progress. Include every file you want to keep when you reimport.
+4. To restore the demo, select **Manage history → Delete local history and return to demo → Confirm deletion**. Close any other tabs still showing the previous map.
 
-## Данные
+**Genres in your export.** Standard Spotify exports lack genre tags, so untagged artists share the **Unknown** galaxy. The film shows the tagged demo. If you prepare your own audio JSON, each track record can include an optional `genres` array such as `["techno"]`.
 
-Сервер слушает только 127.0.0.1 и раздаёт файлы приложения. Браузер обрабатывает архив и сохраняет в IndexedDB треки, названия, артистов, альбомы, даты, длительности, флаги пропуска и перемешивания, метки жанров и сводные счётчики. IP-адрес, устройство и данные аккаунта не сохраняются. Прогресс и маршрут хранятся в хранилищах браузера. На общем устройстве используйте отдельный профиль браузера. Ссылки Spotify откроют внешний сайт по вашему клику.
+One import supports up to 100 files, 128 MiB of input, 128 MiB of extracted audio JSON and 250,000 records. For large archives, select just the audio JSON files. Processing can briefly occupy the browser tab.
 
-Не кладите экспорт в папку проекта. Для отзыва достаточно описать шаги и версию браузера без личных файлов.
+This release supports local Spotify export files. Direct streaming account connections, other services, automatic metadata lookups and cover art are outside this release.
+
+## Local storage
+
+The server listens on `127.0.0.1` and serves the app. The browser processes the export and stores track information, artists, albums, dates, durations, skip and shuffle flags, genre tags and summary counts in IndexedDB. IP addresses, devices and account information are discarded. The browser also stores progress and the trail. Use a separate browser profile on shared devices. Spotify links open an external site when you select them.
+
+When reporting a problem, share the steps and browser version. Keep your personal files private.

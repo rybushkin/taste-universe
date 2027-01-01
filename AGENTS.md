@@ -1,4 +1,4 @@
-# TASTE Universe · Local test
+# TASTE Universe · Local setup
 
 Run from this repository with Node.js 22 or newer and npm. Use `npm ci`, `npm test`, then `npm start`. Check the loopback URL printed in the terminal before opening it. Keep the server on 127.0.0.1. If the port is taken, choose a free PORT and tell the user that browser storage is origin-specific.
 
