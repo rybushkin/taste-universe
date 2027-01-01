@@ -1,0 +1,105 @@
+.chartNetwork {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--ash);
+  font: 14px/1.45 Geist, Arial, sans-serif;
+}
+.chartNetwork svg {
+  display: block;
+  width: min(100% - 350px, 500px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  stroke-width: 1;
+}
+.chartNetwork [role="button"] {cursor: pointer; outline: none}
+.chartNetwork .netLine {
+  stroke: #e4ecff;
+  pointer-events: none;
+}
+.chartNetwork [aria-pressed="true"] .netLine,
+.chartNetwork [data-edge]:is(:hover, :focus-visible) .netLine {
+  stroke: white;
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+.chartNetwork [data-edge]:focus-visible .netLine {stroke-dasharray: 8 3}
+.chartNetwork .netRing {
+  fill: currentColor;
+  fill-opacity: .1;
+  stroke: currentColor;
+  stroke-opacity: .36;
+}
+.chartNetwork .netLabel path {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: .46;
+  pointer-events: none;
+}
+.chartNetwork .netLabel text {
+  fill: #d3d3d3;
+  font: 15px Geist, Arial, sans-serif;
+}
+.chartNetwork .netPlanet:is(.netActive, :hover, :focus-visible) .netRing {
+  stroke: white;
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+.chartNetwork .netPlanet:focus-visible .netRing {stroke-dasharray: 5 3; stroke-width: 3}
+.chartNetwork .netPlanet:is(.netActive, :hover, :focus-visible) .netLabel path {stroke-opacity: 1}
+.chartNetwork .netPlanet:is(.netActive, :hover, :focus-visible) text {fill: white; font-weight: 600}
+.chartNetwork .netKey {font-size: 12px; text-align: center; text-wrap: balance}
+.chartNetwork .netEvidence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px 16px;
+  padding: 18px 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.chartNetwork .netEvidence strong {color: var(--white); font-size: 18px; font-weight: 500}
+.chartNetwork .netEvidence > span {color: var(--white); font: 13px/1.4 Mono, monospace}
+.chartNetwork .netEvidence small {width: 100%; font: var(--mono); line-height: 1.65; text-wrap: balance}
+.chartNetwork .netLists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0 24px;
+}
+.chartNetwork details {border-top: var(--hair)}
+.chartNetwork summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font: var(--mono);
+}
+.chartNetwork summary:is(:hover, :focus-visible),
+.chartNetwork details[open] summary {color: var(--white)}
+.chartNetwork details > div {max-height: 240px; overflow-y: auto; scrollbar-width: thin}
+.chartNetwork details button:not([data-artist-tracks]) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  justify-content: space-between;
+  padding: 8px;
+  border-top: 1px solid #ffffff16;
+  text-align: left;
+  outline-offset: -2px;
+}
+.chartNetwork details button span {overflow-wrap: anywhere}
+.chartNetwork details button small {font: var(--mono); white-space: nowrap}
+.chartNetwork details button:is([aria-pressed="true"], :hover, :focus-visible) {
+  color: var(--white);
+  background: #ffffff10;
+}
+@container (max-width: 730px) {
+  .chartNetwork svg {width: min(100%, 500px)}
+  .chartNetwork .netLabel {display: none}
+}
+@container (max-width: 510px) {
+  .chartNetwork .netEvidence {padding: 14px 0; gap: 4px}
+  .chartNetwork .netEvidence strong {width: 100%; font-size: 16px}
+  .chartNetwork .netLists {grid-template-columns: minmax(0, 1fr)}
+}

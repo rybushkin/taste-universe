@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030303">
+<title>TASTE / Universe — Flight</title><link rel="icon" href="/taste.svg"><link rel="stylesheet" href="/style.css">
+</head><body>
+<main id="game" tabindex="-1">
+<canvas id="sky" aria-label="Artist planets. Drag to look. WASD to fly, Q and E for height. Hold Shift to boost."></canvas>
+<canvas id="voidFlow" aria-hidden="true" hidden></canvas>
+<div id="shade"></div>
+<button id="horizon" hidden aria-label="Enter black hole"><span class="mono">Black hole ↗<b></b></span></button>
+<svg id="flightTrail" aria-hidden="true"></svg>
+<svg id="scanField" aria-hidden="true">
+  <defs>
+    <clipPath id="swept"><circle id="aperture"/></clipPath>
+    <clipPath id="betweenPlanets"><path id="clearSky" clip-rule="evenodd"/></clipPath>
+    <radialGradient id="scanLight" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".64"/>
+      <stop offset=".76" stop-color="white" stop-opacity=".6"/>
+      <stop offset=".99" stop-color="white"/>
+    </radialGradient>
+    <radialGradient id="ripple">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".69" stop-color="white" stop-opacity=".012"/>
+      <stop offset=".92" stop-color="white" stop-opacity=".045"/>
+      <stop offset=".985" stop-color="white" stop-opacity=".17"/>
+      <stop offset="1" stop-color="white" stop-opacity=".46"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#swept)"><g id="echoes" clip-path="url(#betweenPlanets)"></g></g>
+  <g id="waveFront" fill="none" stroke="white">
+    <circle r="1" fill="url(#ripple)" vector-effect="non-scaling-stroke" stroke-width="1.25"/>
+    <circle r=".962" stroke-opacity=".38" vector-effect="non-scaling-stroke" stroke-width=".75"/>
+    <circle r=".85" stroke-opacity=".23" vector-effect="non-scaling-stroke" stroke-width="1" stroke-dasharray="1 9"/>
+  </g>
+</svg>
+<svg id="crossingLines" aria-hidden="true"></svg>
+<svg id="orbitLinks" aria-hidden="true"></svg><div id="beacons"></div><div id="labels"></div><div id="signals"></div><div id="sight"></div>
+<div id="atlas" hidden>
+<svg id="threads" aria-label="Genres connected by shared artists">
+  <defs><clipPath id="routeDisks" clipPathUnits="userSpaceOnUse"><path id="routeSky" clip-rule="evenodd"/></clipPath></defs>
+</svg>
+<svg id="listeningPaths" aria-label="Styles played back to back"></svg>
+<div id="nodes"></div>
+<svg id="launchAim" aria-hidden="true">
+  <circle id="launchRim" pathLength="100"/>
+  <g><path id="launchPath"/><use href="#launchPath"/><circle id="launchPin" r="4"/></g>
+</svg>
+<div id="constellation" aria-label="Styles in and beyond your history"></div>
+<div id="cataloguePlanets" aria-label="Artists in this style"></div>
+<div id="fieldTip" hidden><strong></strong><small></small></div>
+<div id="mapHud"><div><button id="mapStatus" class="mono"></button><h1 id="mapTitle"></h1><p id="mapStats"></p></div>
+<button id="launch">
+  <img id="launchCover" alt="" draggable="false" hidden>
+  <span><small id="launchGenre"></small><strong id="launchName"></strong></span>
+  <span id="launchCue"></span><span id="launchArrow" aria-hidden="true">↗</span>
+</button>
+<div class="commands"><button id="allStyles" hidden><i data-icon="telescope"></i>All styles</button><button id="directory"></button><button id="resetField" class="icon" aria-label="Recenter styles" title="Recenter styles" hidden><i data-icon="locate-fixed"></i></button><button id="styles" hidden>Subgenres</button><button id="bridges"><i data-icon="orbit"></i>Connections</button></div></div>
+</div>
+<div id="crossings" role="group" aria-label="Flights via shared tracks and remixes"></div>
+<div id="artistRoutes" role="group" aria-label="Artist routes" hidden></div>
+<figure id="portrait" hidden><img alt=""><figcaption><span></span><small></small></figcaption></figure>
+<svg id="arcFlight" aria-hidden="true">
+  <path class="lane"/>
+  <path class="wake"/>
+  <path class="arrow" d="M-5 -5 L1 0 L-5 5 M1 -5 L7 0 L1 5"/>
+  <g class="traveller"><circle r="10" stroke-opacity=".5"/><circle r="3.6" fill="white"/></g>
+</svg>
+<div id="scanTip" role="tooltip" hidden><strong></strong><span></span><small></small></div>
+<header>
+<div id="brand">
+<button id="home" data-home aria-label="TASTE Universe home" title="Home · H"><img alt="TASTE" src="/taste.svg"><span>Universe</span></button>
+</div>
+<div id="modes">
+<div id="lens" role="group" aria-label="Connection mode">
+  <button data-lens="mine" title="Artists you played back to back">My music</button>
+  <button data-lens="discovery" title="Shared tracks, remixes and unfamiliar styles">Discovery</button>
+</div>
+<button id="blackHole" title="Black hole · B" aria-haspopup="dialog"><i aria-hidden="true"></i>Black hole</button>
+</div>
+<nav>
+<button id="trailBtn" title="Your trail" aria-label="Your trail" hidden><i data-icon="waypoints"></i><span>Trail</span><b></b></button>
+<button id="mapBtn" aria-label="Universe map" title="Universe map · U"><i data-icon="compass"></i><span>Map</span><kbd>U</kbd></button>
+<button id="search" aria-label="Find an artist" title="Find an artist · /"><i data-icon="search"></i><span>Search</span><kbd>/</kbd></button>
+<button id="analytics" aria-label="Analytics" title="Analytics" aria-haspopup="dialog"><i data-icon="chart-no-axes-column"></i><span>Analytics</span></button>
+<button id="missions" title="Missions · M" aria-label="Missions"><i data-icon="route"></i><span>Missions</span><b id="progress"></b></button>
+<button id="help" aria-label="Flight controls" title="Guide, About &amp; Spotify · ?"><i data-icon="circle-question-mark"></i><span>Guide</span></button>
+<button id="full" class="icon" aria-label="Toggle fullscreen" title="Fullscreen · F"><i data-icon="expand"></i></button>
+</nav>
+</header>
+<button id="objective" hidden></button>
+<div id="notice" role="status" hidden></div>
+<section id="hud">
+<button id="status" class="mono" title="Zoom out to genre"></button>
+<h1 id="name"></h1><p id="stats"></p>
+<div id="actions"><button id="info"><i data-icon="disc-3"></i><span>Tracks</span></button><button id="links"><i data-icon="orbit"></i>Connections</button></div>
+</section>
+<div id="tools">
+<span id="signalsLeft" class="mono" hidden></span>
+<button id="return" hidden aria-label="Return to orbit"><i data-icon="locate-fixed"></i>Recenter</button>
+<button id="thrust" aria-label="Hold to fly and boost"><i data-icon="chevrons-up"></i>Fly</button>
+<button id="scan" title="Scan · Space" aria-label="Scan"><i data-icon="radar"></i><span>Scan</span><kbd>Space</kbd></button>
+</div>
+<div id="pilotMeter" class="mono" hidden><span></span><i></i><b></b></div>
+<footer>
+<button id="pathKey" title="How your listening routes work"><svg viewBox="0 0 42 17" aria-hidden="true"><path d="M4 13 Q19 -1 38 7"/><circle cx="4" cy="13" r="2"/><circle cx="38" cy="7" r="2"/></svg>Played back to back</button>
+<div id="fieldKey"><span>In history</span><span>Close</span><span>Distant</span></div>
+<div id="steering" aria-label="Flight controls"></div>
+<div id="years" role="group" aria-label="Listening year"></div>
+<button id="play" title="Fly through your listening history" aria-label="Play" aria-haspopup="dialog"><i data-icon="play"></i><span>Play</span></button>
+</footer>
+<div id="flyby" aria-hidden="true" hidden><canvas></canvas><i></i><div><strong></strong><small></small></div></div>
+<dialog id="replay" aria-label="My music history">
+  <svg id="replayLines" aria-hidden="true"></svg>
+  <div id="replayLabels"></div>
+  <div class="replayTop">
+    <button data-home aria-label="TASTE Universe home" title="Home"><img alt="TASTE" src="/taste.svg"></button>
+    <span id="replayDistance" class="mono"></span>
+    <div class="replayControls">
+      <button id="replayStats" aria-haspopup="dialog"><i data-icon="chart-no-axes-column"></i>Stats</button>
+      <button id="endReplay" aria-label="Exit history" title="Exit history · Esc"><i data-icon="x"></i><span>Exit</span></button>
+    </div>
+  </div>
+  <div class="replayBottom">
+    <aside id="replayLeaders" aria-label="Top five artists by listening time so far">
+      <div class="mono"><span>Top 5 artists</span><span>Listening time</span></div>
+      <ol></ol>
+    </aside>
+    <div class="replayRow">
+      <div>
+        <div id="replayStatus" class="mono">My music</div>
+        <h1 id="replayDate"></h1>
+        <p id="replayCount"></p>
+      </div>
+    </div>
+    <div class="replayTimeline">
+      <div class="replayRail">
+        <input id="replayTime" type="range" min="0" step="any" value="0" aria-label="Listening timeline">
+        <div id="replayYears"></div>
+      </div>
+      <div id="replayTransport" class="replayControls">
+        <button id="replaySpeed" title="Playback speed · Hold Shift to speed up">1×</button>
+        <button id="toggleReplay" autofocus></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+</main>
+<dialog id="intro" aria-label="Taste Universe intro">
+  <div class="introHead">
+    <button data-home aria-label="TASTE Universe home" title="Home"><img src="/taste.svg" alt="TASTE"><span class="mono">Universe</span></button>
+    <div class="introActions">
+      <button id="introAbout" aria-haspopup="dialog"><i data-icon="circle-question-mark"></i>About</button>
+      <button id="introEnter">Enter universe<i data-icon="arrow-up-right"></i></button>
+    </div>
+  </div>
+  <div id="introPins" aria-hidden="true"></div>
+  <div class="introCopy" aria-live="polite" aria-atomic="true">
+    <div id="introKicker" class="mono"></div>
+    <h1 id="introTitle"></h1>
+    <p id="introDetail"></p>
+  </div>
+  <div class="introFoot">
+    <button id="introToggle" aria-label="Pause intro"></button>
+    <div class="introChapters" role="group" aria-label="Intro chapters">
+      <button data-chapter="0" aria-label="Universe"><b>01</b><em>Universe</em><span></span></button>
+      <button data-chapter="1" aria-label="Connections"><b>02</b><em>Connections</em><span></span></button>
+      <button data-chapter="2" aria-label="Artist orbit"><b>03</b><em>Artist orbit</em><span></span></button>
+      <button data-chapter="3" aria-label="Play history"><b>04</b><em>History</em><span></span></button>
+    </div>
+    <div class="introMove">
+      <button id="introPrev" aria-label="Previous chapter"><i data-icon="arrow-left"></i></button>
+      <button id="introNext" autofocus>Next<i data-icon="arrow-right"></i></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="void" aria-label="Black hole">
+  <div class="voidTop">
+    <div><button data-home aria-label="TASTE Universe home" title="Home"><img src="/taste.svg" alt="TASTE"></button><span class="mono">Black hole</span></div>
+    <button id="voidExit"><i data-icon="arrow-left"></i>Return <kbd>Esc</kbd></button>
+  </div>
+  <div id="voidGuide"><span class="mono">Led by</span><strong></strong></div>
+  <div id="voidTracks"><canvas width="512" height="512" aria-hidden="true"></canvas></div>
+  <div class="voidControls">
+    <button id="voidShuffle"><i data-icon="shuffle"></i>Shuffle <kbd>Space</kbd></button>
+    <button id="voidBoost" aria-label="Hold to boost" aria-pressed="false"><i data-icon="chevrons-up"></i>Boost <kbd>Shift</kbd></button>
+  </div>
+</dialog>
+<dialog id="panel" aria-labelledby="heading">
+  <div id="bar">
+    <button class="icon" id="trackBack" hidden aria-label="Back to analytics" title="Back to analytics · Backspace"><i data-icon="arrow-left"></i></button>
+    <h2 id="heading"></h2>
+    <button id="chartsBack"><i data-icon="arrow-left"></i>Summary</button>
+    <button class="icon" id="close" aria-label="Close"><i data-icon="x"></i></button>
+  </div>
+  <div id="content"></div>
+</dialog>
+<dialog id="importer" aria-labelledby="sourceTitle">
+  <div class="sourceHead"><span id="sourceLabel" class="mono"></span><button id="closeImport" class="icon" aria-label="Close import"><i data-icon="x"></i></button></div>
+  <h2 id="sourceTitle">Import history</h2>
+  <p>Choose your Spotify Extended streaming history ZIP or all audio JSON files together.</p>
+  <input type="file" id="historyFiles" multiple accept=".json,.zip" hidden>
+  <button id="selectHistory">Choose files<i data-icon="arrow-up-right"></i></button>
+  <p id="historyStatus" role="status"></p>
+  <p id="sourceWarning" hidden>Browser storage is unavailable. The demo still works.</p>
+  <p>Files stay on this device. Building replaces this browser’s library and resets your trail. Only listening data is saved.</p>
+  <button id="buildHistory" hidden>Build my universe<i data-icon="arrow-right"></i></button>
+  <button id="clearHistory" hidden>Delete local history and return to demo</button>
+</dialog>
+<div id="loading"><img src="/taste.svg" alt="Taste"><span class="mono">Charting your universe</span></div>
+<script type="module" src="/app.js"></script>
+</body></html>

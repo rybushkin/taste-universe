@@ -1,0 +1,18 @@
+{
+  "Hip-hop": "#95A5FF",
+  "Electronic": "#FF7967",
+  "Rock": "#7EDFB1",
+  "Other": "#D2C9C1",
+  "Pop": "#FFB352",
+  "R&B / Soul": "#E99ED4",
+  "Jazz": "#6CDCDF",
+  "Reggae": "#A0DC6D",
+  "Metal": "#C09BDD",
+  "Folk": "#DED876",
+  "Classical": "#B3D7FF",
+  "Latin": "#FF8D9A",
+  "Blues": "#6CA7F9",
+  "Country": "#E49C71",
+  "World / Traditional": "#D9BA96",
+  "Unknown": "#B5B0A9"
+}

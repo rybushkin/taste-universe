@@ -1,0 +1,100 @@
+/* The story shares the same WebGL canvas as free flight. */
+body:has(#intro[open]) #game>:not(#sky){visibility:hidden!important}
+#intro{
+  position:fixed;inset:0;width:100%;height:100%;max-height:none;overflow:clip;
+  border:0;border-radius:0;margin:0;box-shadow:none;touch-action:pan-y pinch-zoom;
+  padding:max(24px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+  background:linear-gradient(90deg,#030303cf,transparent 58%),linear-gradient(0deg,#030303ce,transparent 17%,transparent 88%,#03030399);
+  justify-content:space-between
+}
+#intro::backdrop{background:transparent}
+.introHead,.introHead>div,.introFoot,.introChapters,.introMove{display:flex;align-items:center}
+.introHead{justify-content:space-between;position:relative;z-index:1}
+.introHead img{width:117px}
+.introHead .mono{margin-left:20px;padding:4px 0 4px 20px;letter-spacing:.24em;border-left:var(--hair);font-size:12px}
+.introHead button{font-size:14px;height:44px;font-weight:470}
+.introActions{gap:26px}
+#introEnter{border:var(--hair);padding:0 18px;border-radius:44px;gap:15px}
+#introAbout:hover{color:#ccc}
+.introCopy{margin-left:2.35vw;width:46%;text-shadow:0 1px 15px #0009}
+#introKicker{letter-spacing:.15em;font-size:clamp(11px,.84vw,16px);color:#ddd}
+#introKicker:before{content:'';display:inline-block;width:7px;height:7px;vertical-align:1px;margin-right:13px;border-radius:100%;background:#fff;box-shadow:0 0 10px #dce5ff}
+#introTitle{font-size:min(6.85vw,14.1dvh);letter-spacing:-.079em;line-height:.97;font-weight:520;overflow-wrap:anywhere;margin:24px 0 28px;white-space:pre-line;text-wrap:balance}
+#introTitle.longName{font-size:min(5vw,10vh)}
+#introDetail{max-width:23em;font-size:clamp(16px,1.38vw,26px);line-height:1.42;letter-spacing:-.024em;color:#c6c6c8;text-wrap:pretty}
+#introPins{position:absolute;inset:0;pointer-events:none}
+#introPins>div{position:absolute;text-align:center;text-shadow:0 1px 8px #000,0 1px 3px #000;max-width:22vw}
+#introPins strong{display:block;font:510 clamp(14px,1.13vw,22px)/1.2 Geist;letter-spacing:-.035em}
+#introPins small:not(:empty){display:block;font:var(--mono);text-transform:uppercase;letter-spacing:.11em;margin-top:4px;color:#fffC}
+.introFoot{gap:clamp(20px,3.2vw,64px);position:relative;z-index:1}
+.introChapters{flex:1;gap:clamp(10px,1.28vw,24px)}
+.introChapters button{min-width:0;flex:1;justify-content:flex-start;position:relative;height:54px;gap:10px;padding-bottom:12px;color:#999}
+.introChapters b{font:var(--mono);font-variant-numeric:tabular-nums}
+.introChapters em{font:470 14px Geist;letter-spacing:-.018em}
+.introChapters span{width:100%;height:2px;background:#ffffff3d;position:absolute;bottom:5px;left:0}
+.introChapters span::after{content:'';display:block;height:100%;background:white;transform-origin:left;transform:scaleX(var(--progress,0))}
+.introChapters button:is(:hover,[aria-pressed=true]){color:#fff}
+.introChapters button:hover span{background:#ffffff68}
+.introMove{gap:10px}
+#introToggle,#introPrev{width:48px;height:48px;border:var(--hair);border-radius:50%;background:#09090945}
+#introToggle svg:not(.lucide-rotate-ccw),#introNext .lucide-play{width:15px;fill:currentColor}
+#introPrev:disabled{cursor:default;opacity:.32}
+#introNext{border-radius:44px;background:#fff;color:#080808;font-size:15px;min-width:122px;font-weight:530;height:48px;padding:0 21px;gap:14px}
+#introNext:hover{background:#ddd}
+#introEnter:hover,#introPrev:enabled:hover,#introToggle:hover{border-color:white}
+@media(max-aspect-ratio: 24/25){
+  #intro{background:linear-gradient(0deg,#030303f5 7%,#030303aa 32%,transparent 57%,transparent 86%,#0303037d)}
+  .introCopy{margin:0 0 clamp(16px,5.3dvh,70px);margin-top:auto;width:100%}
+  #introTitle{font-size:min(12.8vw,7.4dvh);margin:14px 0}
+  #introTitle.longName{font-size:min(9vw,5.5dvh)}
+  #introDetail{font-size:clamp(15px,2.1dvh,21px);max-width:25em}
+  #introPins>div{max-width:33vw}
+}
+@media(max-width:870px),(max-height:520px){
+  #intro{padding: max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+  .introHead img{width:82px}
+  .introHead .mono{font-size:10px;margin-left:11px;padding-left:11px}
+  .introHead button{font-size:13px}
+  .introActions{gap:14px}
+  #introEnter{height:38px;padding:0 14px;gap:8px}
+  .introFoot,.introMove{gap:8px}
+  #introToggle,#introPrev{height:40px;width:40px}
+  #introNext{font-size:14px;min-width:92px;height:41px;padding:0 14px;gap:8px}
+  #introKicker{font-size:10px;letter-spacing:.085em}
+  #introPins strong{font-size:12px}
+  #introPins small:not(:empty){font-size:9px}
+  .introChapters{margin:0 7px;gap:7px}
+  .introChapters button{height:42px;justify-content:center}
+  .introChapters em{display:none}
+}
+@media(max-width:540px){
+  .introHead .mono{display:none}
+  .introFoot{display:grid;grid-template-columns:1fr auto;row-gap:13px}
+  .introChapters{grid-row:1;grid-column:1/-1;margin:0;gap:8px}
+  .introChapters button{justify-content:flex-start}
+  #introToggle,#introPrev{width:44px;height:44px}
+  #introNext{height:44px;min-width:112px}
+  .introCopy{margin-bottom:2.6dvh}
+}
+@media(max-height:660px){
+  #introTitle{margin:10px 0}
+  #introDetail{font-size:14px;line-height:1.32}
+}
+@media(max-height:520px){
+  #intro{padding-block:6px 8px}
+  .introCopy{width:44%}
+  .introHead button,#introEnter{height:34px}
+  #introTitle{font-size:min(6.25vw,11dvh)}
+  #introKicker{font-size:9px}
+  #introDetail{font-size:13px}
+  .introFoot{display:flex}
+  .introChapters{margin-inline:7px}
+}
+@media(max-width:360px){
+  .introHead img{width:69px}
+  #introEnter{padding:0 10px}
+  #introAbout svg{display:none}
+  #introDetail{font-size:13px}
+  #introKicker{letter-spacing:.03em}
+  #introKicker:before{margin-right:7px}
+}
