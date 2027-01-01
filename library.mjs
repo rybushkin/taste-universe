@@ -105,31 +105,12 @@ function wireImport(){
   }
 }
 
-function hoursByArtist(events,period,summary){
-  const start=Date.parse(period.from),end=Date.parse(period.to)+86400000
-  const totals=new Map()
-  let plays=0
-  for(const e of events){
-    if(e.ms<30000||e.at<start||e.at>=end)continue
-    totals.set(e.artist,(totals.get(e.artist)??0)+e.ms)
-    plays++
-  }
-  if(plays!==summary.plays||totals.size!==summary.artists)
-    throw Error('Inconsistent statistics and genre index for '+period.id)
-  return Object.fromEntries([...totals].map(([id,ms])=>[id,Math.round(ms/3600000*10)/10]))
-}
-
 // A chart may reference every month on screen. Compute full drill-downs
 // only when opened, and keep the cache local to the current profile.
 export function reportsFor({archive,tags}=active){
   const reports=Object.create(null),genres=new Map()
   for(const e of archive.events)if(!genres.has(e.artist))genres.set(e.artist,tags.get(e.track))
-  function report(id){
-    const {source,period,summary,monthly,annual,families,heatmap,artists,comparison,graph,discoveries}=
-      buildHistoryAnalytics(archive,id,genres,undefined,new Map(),tags)
-    return {source,period,summary,monthly,annual,families,heatmap,artists:artists.slice(0,10),
-      comparison,graph,discoveries,artistHours:hoursByArtist(archive.events,period,summary)}
-  }
+  const report=id=>buildHistoryAnalytics(archive,String(id),genres,tags)
   reports.all=report('all')
   for(const id of new Set(['90d','365d',...reports.all.source.years,...reports.all.monthly.filter(m=>m.plays).map(m=>m.month)])){
     let cached

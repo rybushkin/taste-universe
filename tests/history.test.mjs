@@ -83,5 +83,11 @@ test('demo is repeatable, uses synthetic track IDs and has reciprocal sample cre
   for(const a of c.artists)for(const link of a.links)assert.ok(c.artists[link.to].links.some(b=>b.to===a.id))
   const r=reportsFor(data)
   assert.equal(r.all.summary.plays,c.plays)
+  assert.equal(r.all.artists.length,10)
+  assert.equal(Object.keys(r.all.artistHours).length,48)
+  for(const a of c.artists){
+    const ms=a.listening.reduce((sum,n)=>sum+n,0)
+    assert.equal(r.all.artistHours[a.name.toLowerCase()],Math.round(ms/360000)/10)
+  }
   assert.equal(c.years.reduce((n,y)=>n+r[y].summary.plays,0),c.plays)
 })

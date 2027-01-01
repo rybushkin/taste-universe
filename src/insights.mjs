@@ -2,6 +2,7 @@ import palette from './orbit-colors.json'
 import {label,proximity,styleKey} from './context.mjs'
 import {summarize} from './genres.mjs'
 import {distance,duration} from './listening.mjs'
+import {clock} from './ranking.mjs'
 import {albumRanking} from './albums.mjs'
 
 const $=id=>document.getElementById(id)
@@ -115,7 +116,7 @@ export function insights({panel,esc,summary,row,external,chip,artists,years,genr
           '<button data-track="'+esc(t.track)+'" data-track-artist="'+a.id+'" title="Fly to '+esc(a.name)+' and show this track"><span><strong>'+esc(rank(i)+t.title)+'</strong>'+
           (list.some(r=>r.a===a&&r.t!==t&&r.t.title===t.title)?'<span class="trackAlbum">'+esc(t.album)+'</span>':'')+'</span></button>'+
           '<button data-fly="'+a.id+'" title="Fly to '+esc(a.name)+'">'+ICONS.orbit+esc(a.name)+'</button>'+
-          '</span><small>'+num(n)+' plays</small>'+
+          '</span><small>'+num(n)+(n===1?' play':' plays')+'</small>'+
           (document.body.dataset.source==='demo'?'':'<a href="https://open.spotify.com/track/'+encodeURIComponent(t.track)+'" target="_blank" rel="noopener noreferrer" title="Open in Spotify" aria-label="Open '+esc(t.title)+' in Spotify">'+ICONS['arrow-up-right']+'</a>')+'</div>').join('')
       }else if(report===4){
         const releases=albums[y+1]
@@ -177,7 +178,7 @@ export function insights({panel,esc,summary,row,external,chip,artists,years,genr
       const {all}=stats
       html+=chip('TASTE  /  Universe 0.1')+
         '<div class="mileage"><strong>'+distance(all.ms)+'</strong><span>'+date(all.start)+' – '+date(all.end)+'</span></div>'+
-        summary('You spent '+num(Math.round(all.ms/36e5))+' hours listening to '+num(all.artists)+' artists. Imagine travelling at the speed of light for every second you listened. That’s the distance you’ve covered.')+
+        summary('You spent '+clock(all.ms)+' listening to '+num(all.artists)+(all.artists===1?' artist.':' artists.')+' Imagine travelling at the speed of light for every second you listened. That’s the distance you’ve covered.')+
         row('intro',1,'Watch intro','Explore your universe in four chapters',ICONS.play)+
         row('analytics','','Analytics','Your rankings and all 20 TASTE charts')+
         chip('My music')+summary('A planet appears after 30 seconds of listening to a track. Links connect artists played back to back within ten minutes. Listening time determines favourite artists and planet size.')+

@@ -33,7 +33,7 @@ const row=(action,id,title,sub,trail=icon('arrow-up-right'))=>'<button class="ro
 const summary=str=>'<p class="summary">'+esc(str)+'</p>'
 const chip=str=>'<span class="chip">'+esc(str)+'</span>'
 const external=(href,title,sub,selected=false)=>document.body.dataset.source==='demo'&&href.startsWith('https://open.spotify.com/track/')?
-  '<button class="row" type="button" aria-disabled="true"'+(selected?' aria-current="true"':'')+'><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span></button>':'<a class="row" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"'+
+  '<div class="row" tabindex="-1"'+(selected?' aria-current="true"':'')+'><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span></div>':'<a class="row" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"'+
   (selected?' aria-current="true"':'')+'>'+(selected?icon('disc-3'):'')+
   '<span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span>'+icon('arrow-up-right')+'</a>'
 const canvas=$('sky'),dialog=$('panel'),content=$('content')
@@ -628,7 +628,8 @@ async function start(){
       }).filter(item=>item.works.length)
       const entry=(l,w)=>{
         const a=artists[l.to],why=describe(focus,a,w)
-        if(w.source==='demo')return '<div class="work">'+row('credit',a.id,a.name,why.reason+' · Demo').replace('data-credit=', 'data-work="'+l.works.indexOf(w)+'" data-credit=')+'</div>'
+        if(w.source==='demo')return '<div class="work"><button class="row" data-credit="'+a.id+'" data-work="'+l.works.indexOf(w)+'">'+
+          '<span><strong>'+esc(a.name)+'</strong><small>'+esc(why.reason)+' · Demo</small></span>'+icon('arrow-up-right')+'</button></div>'
         const source=new URL(w.source)
         const text=why.reason.replace(/\n(?:MusicBrainz · Recording credits|Spotify · Track credits)$/,'')
         const origin=source.hostname==='open.spotify.com'?'Spotify':source.hostname==='musicbrainz.org'?'MusicBrainz':source.hostname.replace(/^www\./,'')
@@ -663,7 +664,7 @@ async function start(){
       ${release.art?`<img src="${release.art}" alt="">`:`<span class="missingArt">${icon('disc-3')}</span>`}
       <div><span class="mono">Album / ${years[year]||'All years'}</span>
       <strong>${esc(release.title)}</strong><small>${count(release.plays,'play')} · ${(release.ms/36e5).toFixed(1)} h</small></div></div>`
-    html+=chip(count(release.tracks.length,'track')+' · Open in Spotify')
+    html+=chip(count(release.tracks.length,'track')+(isDemo?' · Demo':' · Open in Spotify'))
     for(const [i,id] of release.tracks.entries()){
       html+=external('https://open.spotify.com/track/'+encodeURIComponent(id),records.get(id).title,count(release.counts[i],'play'))
     }
@@ -708,14 +709,14 @@ async function start(){
     if(e)html+=chip('Echo · '+num(e.days)+' days between plays')+summary(e.title+' · '+e.from+' → '+e.to)
     html+='<div class="chart">'+years.map((y,i)=>'<button data-year="'+i+'" aria-pressed="'+(i===year)+'" aria-label="'+y+', '+a.years[i]+' plays"><span>'+a.years[i]+'</span><i style="height:'+(2+52*a.years[i]/Math.max(...a.years))+'px"></i>'+String(y).slice(2)+'</button>').join('')+'</div>'
     if(year!==-1||album)html+='<button class="primary" data-year="-1">All years & albums</button>'
-    html+=chip(album||'Tracks · Open in Spotify')
+    html+=chip(album||(isDemo?'Tracks · Demo':'Tracks · Open in Spotify'))
     if(!tracks.length)html+=summary('No plays in this period. Pick another year above.')
     for(const t of tracks)html+=external('https://open.spotify.com/track/'+encodeURIComponent(t.track),t.title,count(year<0?t.n:t.counts[year],'play')+' · '+t.album,t===selectedTrack)
     panel('info',a.name,html)
     if(selectedTrack){
       $('notice').hidden=true
       $('trackBack').hidden=false
-      const selected=content.querySelector('a[aria-current=true]')
+      const selected=content.querySelector('.row[aria-current=true]')
       selected?.focus({preventScroll:true})
       selected?.scrollIntoView({block:'center',behavior:'instant'})
     }

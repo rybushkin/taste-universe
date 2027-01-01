@@ -92,13 +92,13 @@ h2{font-size:28px;letter-spacing:-.045em;font-weight:550;line-height:1.12;overfl
 .row .icon{min-width:24px}
 #panel[data-type=info] #bar .icon{flex:none}
 #trackBack:not([hidden])~#heading{margin-right:auto}
-#panel[data-type=info] a[aria-current=true]{
+#panel[data-type=info] .row[aria-current=true]{
   background:#f8f8f8;color:#09090a;border-color:transparent;border-radius:12px;
   gap:11px;padding:14px 12px;scroll-margin:6px
 }
-#panel[data-type=info] a[aria-current=true] span{flex:1}
-#panel[data-type=info] a[aria-current=true] small{color:#49494c}
-#panel[data-type=info] a[aria-current=true]:focus-visible{outline:1px solid #171719;outline-offset:-4px}
+#panel[data-type=info] .row[aria-current=true] span{flex:1}
+#panel[data-type=info] .row[aria-current=true] small{color:#49494c}
+#panel[data-type=info] .row[aria-current=true]:focus-visible{outline:1px solid #171719;outline-offset:-4px}
 .line{gap:12px;justify-content:space-between}
 .summary{font-size:14px;margin:6px 0 14px}
 .chip{display:block;color:#bfbfbf;margin-top:22px;margin-bottom:6px}
