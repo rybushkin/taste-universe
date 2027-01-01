@@ -1,8 +1,8 @@
 # TASTE Universe
 
-Fly through your Spotify listening history in 3D. Watch artists appear as planets, follow the connections between them, and replay the moment a new favorite took the lead.
+Fly through your listening history in 3D. Watch artists appear as planets, follow the connections between them, and replay the moment a new favorite took the lead.
 
-[![TASTE Universe. Watch the 48-second film, a blue planet with rings beside the words “Your Spotify history in 3D”.](docs/film.jpg)](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4)
+[![TASTE Universe. Watch the 48-second film, a blue planet with rings beside the words “Your music in 3D”.](docs/film.jpg)](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4)
 
 [Full film · 1080p 60 fps](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe.mp4) · [Small download · 720p](https://github.com/rybushkin/taste-universe/releases/download/v0.1.0/taste-universe-light.mp4) · [Release notes](https://github.com/rybushkin/taste-universe/releases/tag/v0.1.0)
 
